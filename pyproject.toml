@@ -1,0 +1,31 @@
+[project]
+name = "sesac-day18-ci-demo"
+version = "0.1.0"
+description = "18일차 CI 시연: 온라인 서점의 배송비"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["shipping"]
+
+[tool.mypy]
+python_version = "3.12"
+
+[tool.pytest.ini_options]
+addopts = "-ra"

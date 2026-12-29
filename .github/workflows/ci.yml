@@ -1,0 +1,35 @@
+# PR 을 열거나 main 에 push 할 때마다 온라인 서점의 배송비 코드를 검사합니다
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v7
+
+      - name: uv 설치
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.14.0"
+
+      - name: 의존성 설치
+        run: uv sync --locked
+
+      - name: ruff
+        run: uv run ruff check && uv run ruff format --check
+
+      - name: mypy
+        run: uv run mypy shipping.py
+
+      - name: pytest
+        run: uv run pytest
